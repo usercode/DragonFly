@@ -166,7 +166,6 @@ for (int i = 0; i < 10; i++)
 if (app.Environment.IsDevelopment())
 {
     app.UseDeveloperExceptionPage();
-    app.UseWebAssemblyDebugging();
 }
 
 app.UseForwardedHeaders();

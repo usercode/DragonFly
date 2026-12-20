@@ -30,7 +30,7 @@ public class VideoProcessing : IAssetProcessing
 
         VideoMetadata metadata = new VideoMetadata();
 
-        metadata.FormatName = mediaInfo.Format.FormatLongName;
+        metadata.FormatName = mediaInfo.Format.FormatLongName ?? string.Empty;
         metadata.Duration = mediaInfo.Duration;
 
         //video
@@ -38,10 +38,10 @@ public class VideoProcessing : IAssetProcessing
         {
             metadata.VideoInfo = new VideoInfo()
             {
-                Codec = mediaInfo.PrimaryVideoStream.CodecLongName,
-                Width = mediaInfo.PrimaryVideoStream.Width,
-                Height = mediaInfo.PrimaryVideoStream.Height,
-                Fps = (int)mediaInfo.PrimaryVideoStream.FrameRate
+                Codec = mediaInfo.PrimaryVideoStream.CodecLongName ?? string.Empty,
+                Width = mediaInfo.PrimaryVideoStream.Width ?? 0,
+                Height = mediaInfo.PrimaryVideoStream.Height ?? 0,
+                Fps = (int)mediaInfo.PrimaryVideoStream.RealFrameRate
             };
         }
 
@@ -50,9 +50,9 @@ public class VideoProcessing : IAssetProcessing
         {
             metadata.AudioInfo = new AudioInfo()
             {
-                Codec = mediaInfo.PrimaryAudioStream.CodecLongName,
-                ChannelLayout = mediaInfo.PrimaryAudioStream.ChannelLayout,
-                Channels = mediaInfo.PrimaryAudioStream.Channels
+                Codec = mediaInfo.PrimaryAudioStream.CodecLongName ?? string.Empty,
+                ChannelLayout = mediaInfo.PrimaryAudioStream.ChannelLayout ?? string.Empty,
+                Channels = mediaInfo.PrimaryAudioStream.Channels ?? 0
             };
         }
 
